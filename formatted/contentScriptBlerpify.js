@@ -1,0 +1,15 @@
+chrome.storage.local.get("theme",function(e){
+  e.theme==="theme-dark"?document?.body?.classList?.add("theme-dark"):document?.body?.classList?.remove("theme-dark")
+});
+window.addEventListener("message",e=>{
+  if(e.origin==="https://bloopi.blerpify.com"){
+    const{
+      type:t,data:o
+    }
+    =e.data;t==="order"&&o==="complete"&&(chrome.storage.local.set({
+      userNeedUpdate:"false"
+    }),chrome.storage.local.set({
+      userNeedUpdate:"true"
+    }))
+  }
+});

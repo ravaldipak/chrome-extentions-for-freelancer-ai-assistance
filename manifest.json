@@ -1,0 +1,55 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "static/img/Bloopi_off_128.png",
+         "16": "static/img/Bloopi_off_16.png",
+         "32": "static/img/Bloopi_off_32.png",
+         "48": "static/img/Bloopi_off_48.png"
+      },
+      "default_popup": "index.html",
+      "permissions": [ "tabs", "activeTab", "scripting", "storage" ],
+      "theme_action": true
+   },
+   "background": {
+      "service_worker": "./background.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "js": [ "./intercept.js" ],
+      "matches": [ "https://www.freelancer.com/*" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "all_frames": true,
+      "css": [ "./componentCSS.css" ],
+      "js": [ "./contentScript.js" ],
+      "matches": [ "https://www.freelancer.com/*" ],
+      "run_at": "document_start"
+   }, {
+      "js": [ "./contentScriptBlerpify.js" ],
+      "matches": [ "https://bloopi.blerpify.com/*" ],
+      "run_at": "document_start"
+   } ],
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "static/img/Bloopi_128.png",
+      "16": "static/img/Bloopi_16.png",
+      "32": "static/img/Bloopi_32.png",
+      "48": "static/img/Bloopi_48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxVeQjzqkR0JXzNFlCFeWZTLCH6ZUd7LKtBnN0osYCsw9Azc9/4LRnM3lvdKD7JHvXZA7ay5VMb8lJ4q3WRd+C8FnTuRs9z7Q6xKX/vWr7zvS9Z1Pf1at7uEx/e1lynBMY20eHRmmK/Nywi6jvu4y5FJSvpdsJJYUz5jMbHJeEF+rkouarCG9TYLp3W1JA14lk4p8ZOY71iY9i6ntVeXb+y8letCmvsZELE0EZDO5fMllvncIoz48tD7c9s7Da7X2ijgTgZhSiThnXjESOxyhIngquzi9kI8WuzHbA2yGTVFqSK00uAFEFAJg5MbX6oZmJCZ1lgIWVKqF/7PEp+7ETQIDAQAB",
+   "manifest_version": 3,
+   "name": "BLOOPI FREELANCER AI ASSISTANT",
+   "options_page": "options.html",
+   "permissions": [ "tabs", "activeTab", "storage", "alarms", "notifications", "management", "sidePanel" ],
+   "side_panel": {
+      "default_path": "sidepanel.html"
+   },
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "2.1.0",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "*" ]
+   } ]
+}
